@@ -21,7 +21,7 @@ Punta Prism su qualsiasi CSV. Il tool:
 3. **Genera un report formattato** con sezioni chiaramente separate, pronto da leggere o da reindirizzare su file.
 
 ```
-$ python Prism.py data/llm_models.csv
+$ python Prism.py llm_benchmarks_2026.csv
 ```
 
 ```
