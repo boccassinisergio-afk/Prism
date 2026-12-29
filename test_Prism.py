@@ -1,12 +1,9 @@
 import pandas as pd
 from Prism import DatasetAnalyzer
 
-nums = {'numbers':[]}
-numbers = [1,2]
-
 def test_numeric_continuous():
     
-    nums = {'numbers':[]}
+    nums = {}
     
     nums['numbers'] = [number for number in range(1500,1601)]
         
@@ -20,7 +17,7 @@ def test_numeric_continuous():
     
 def test_categorical():
     
-    nums = {'numbers':[]}
+    nums = {}
     numbers = [1,2]
     
     nums['numbers'] = [num for num in numbers for _ in range(40)]
@@ -29,6 +26,18 @@ def test_categorical():
     result = analyzer.classify_columns()
     
     assert result['numbers'] == 'categorical'
+    
+def test_categorical_strings():
+    categorical_strs = {}
+    strings = ['bianco', 'verde', 'blu']
+    
+    categorical_strs['strings'] = strings*20
+    
+    df = pd.DataFrame(categorical_strs)
+    analyzer = DatasetAnalyzer(df)
+    result = analyzer.classify_columns()
+    
+    assert result['strings'] == 'categorical'
     
 
 # ripetere 1 e 2 almeno 40 volte
