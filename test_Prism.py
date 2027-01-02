@@ -49,5 +49,13 @@ def test_identifier():
     
     assert result['str'] == 'identifier'
     
+def test_temporal():
+    date_str = {}
+    date_str['date'] = [f"2027/01/{day}" for day in range(10,20)]    
+    
+    df = pd.DataFrame(date_str)
+    analyzer = DatasetAnalyzer(df)
+    result = analyzer.classify_columns()
+    
+    assert result['date'] == 'temporal'
 
-# ripetere 1 e 2 almeno 40 volte
