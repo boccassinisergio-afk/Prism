@@ -117,6 +117,12 @@ source .venv/bin/activate      # Windows: .venv\Scripts\activate
 uv pip install -r requirements.txt
 ```
 
+**tests**
+
+```bash
+python -m pytest
+```
+
 **Requisiti:** Python 3.10+, pandas
 
 ---
@@ -333,6 +339,12 @@ cd Prism
 uv venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 uv pip install -r requirements.txt
+```
+
+**tests**
+
+```bash
+python -m pytest
 ```
 
 **Requirements:** Python 3.10+, pandas

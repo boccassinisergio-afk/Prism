@@ -61,7 +61,7 @@ def test_temporal():
 
 def test_categorical_t_f():
     categorical_str = {}
-    true_false = ['True', 'False']
+    true_false = [True, False]
     categorical_str['true_false'] = true_false*20
     
     df = pd.DataFrame(categorical_str)
@@ -69,3 +69,28 @@ def test_categorical_t_f():
     result = analyzer.classify_columns()
     
     assert result['true_false'] == 'categorical'
+    
+def test_excluded_all_nan():
+    excluded_values = {}
+    excluded_values['NaN'] = [float('nan') for _ in range(21)]
+    
+    df = pd.DataFrame(excluded_values)
+    analyzer = DatasetAnalyzer(df)
+    result = analyzer.classify_columns()
+    
+    assert result['NaN'] == 'excluded_all_nan'
+    
+def test_custom_threshold():
+    custom_dict = {}
+    threshold = [1,2]
+    custom_dict['threshold'] = threshold*10
+    
+    df = pd.DataFrame(custom_dict)
+    analyzer = DatasetAnalyzer(df)
+    analyzer_custom = DatasetAnalyzer(df, low_threshold=0.2)
+    
+    result = analyzer.classify_columns()
+    result_custom = analyzer_custom.classify_columns()
+    
+    assert result['threshold'] == 'numeric_continuous'
+    assert result_custom['threshold'] == 'categorical'
