@@ -39,5 +39,15 @@ def test_categorical_strings():
     
     assert result['strings'] == 'categorical'
     
+def test_identifier():
+    different_strings_dict = {}
+    different_strings_dict['str'] = [f"user_{number}" for number in range(51)]
+    
+    df = pd.DataFrame(different_strings_dict)
+    analyzer = DatasetAnalyzer(df)
+    result = analyzer.classify_columns()
+    
+    assert result['str'] == 'identifier'
+    
 
 # ripetere 1 e 2 almeno 40 volte
