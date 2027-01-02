@@ -59,3 +59,13 @@ def test_temporal():
     
     assert result['date'] == 'temporal'
 
+def test_categorical_t_f():
+    categorical_str = {}
+    true_false = ['True', 'False']
+    categorical_str['true_false'] = true_false*20
+    
+    df = pd.DataFrame(categorical_str)
+    analyzer = DatasetAnalyzer(df)
+    result = analyzer.classify_columns()
+    
+    assert result['true_false'] == 'categorical'
